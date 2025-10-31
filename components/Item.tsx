@@ -1,4 +1,5 @@
 import { Item as ItemType } from "@/types/Item";
+import { formatDate } from "@/utils/formatDate"; 
 
 type ItemProps = {
   item: ItemType;
@@ -7,6 +8,8 @@ type ItemProps = {
 };
 
 export default function Item({ item, onEdit, onDelete }: ItemProps) {
+  const formattedDate = formatDate(item.dateCreated);
+
   return (
     <div className="flex items-center justify-between bg-blue-50 hover:bg-blue-100 transition-all p-5 rounded-3xl w-full">
       <div className="flex flex-col gap-1">
@@ -14,7 +17,7 @@ export default function Item({ item, onEdit, onDelete }: ItemProps) {
         <p>{item.subtitle}</p>
       </div>
       <div className="flex flex-col items-end gap-2">
-        <p className="text-sm text-gray-600">{item.dateCreated.toLocaleString()}</p>
+        <p className="text-sm text-gray-600">{formattedDate}</p>
         <div className="flex gap-3">
           <button
             onClick={() => onEdit(item)}
